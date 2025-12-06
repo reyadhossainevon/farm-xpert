@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart AgroAssist — Helping Farmers From Seed to Sale</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="font-sans bg-gray-50 text-gray-800">
+
+    <!-- Banner Section -->
+    <section class="relative w-full h-50 md:h-72">
+        <img src="assets/banner.jpg" alt="Agriculture Banner" class="w-full h-full object-cover">
+        <div class="absolute inset-0 flex flex-col justify-center items-center bg-black/40 text-center px-4">
+            <p class="text-white font-semibold text-[24px] md:text-3xl font-semibold">
+                🌱 Welcome to FarmXpert! Get expert guidance for your crops —
+            </p>
+            <p class="text-white font-semibold text-[24px] md:text-3xl font-semibold">
+                Try Seed Selector now!
+            </p>
+            </p>
+            <button onclick="document.getElementById('seed').scrollIntoView({behavior: 'smooth'})"
+                class="mt-3 px-4 py-2 border border-white text-white rounded hover:bg-white hover:text-green-600 transition">
+                Explore
+            </button>
+        </div>
+    </section>
+
+    <!-- Header -->
+    <header class="bg-white shadow ">
+        <div class="container mx-auto flex items-center justify-between p-4 md:p-6">
+            <div class="flex items-center space-x-4">
+                <img src="assets/logo.png" alt="logo" class="w-20 h-20">
+                <div>
+                    <h1 class="text-[30px] font-bold">Farm<span class="text-green-600">Xpert</span></h1>
+                    <p class="text-gray-500 text-sm">Seed → Grow → Sell — Digital farming support</p>
+                </div>
+            </div>
+            <nav class="hidden md:flex space-x-6 ml-auto">
+                <a href="#seed" class="hover:text-green-600 font-semibold">Seed Selection</a>
+                <a href="#soil" class="hover:text-green-600 font-semibold">Soil & Weather</a>
+                <a href="#disease" class="hover:text-green-600 font-semibold">Disease Detect</a>
+                <a href="#calculator" class="hover:text-green-600 font-semibold">Calculator</a>
+                <a href="#market" class="hover:text-green-600 font-semibold">Marketplace</a>
+                <a href="#" onclick="openProfile()" class="hover:text-green-600 font-semibold">Profile</a>
+
+            </nav>
+            <div class="md:block">
+                <button
+                    class="ml-[10px] px-4 py-2 border border-green-600 text-green-600 rounded hover:bg-green-600 hover:text-white transition">Sign
+                    in</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="space-y-16">
+
+        <!-- Hero Section -->
+        <section class="mx-auto mt-6 flex flex-col md:flex-row items-center gap-8 p-4 md:p-8 max-w-6xl bg-green-100">
+            <div class="md:w-1/2 space-y-4">
+                <h2 class="text-3xl md:text-4xl font-bold">Grow smarter. Sell better.</h2>
+                <p class="text-gray-700">Smart AgroAssist guides farmers from seed selection, soil & weather advice,
+                    disease detection, scheduling, cost calculation and a marketplace to sell produce.</p>
+                <div class="flex space-x-4">
+                    <a href="#seed" class="px-4 py-2 bg-green-600 text-white rounded hover:bg-green-700 transition">Try
+                        Seed Selector</a>
+                    <a href="#market"
+                        class="px-4 py-2 border border-gray-400 text-gray-700 rounded hover:bg-gray-100 transition">Visit
+                        Marketplace</a>
+                </div>
+            </div>
+            <div class="md:w-1/2">
+                <img src="assets/images.jpg" alt="agriculture illustration" class="w-full rounded">
+            </div>
+        </section>
+
+        <!-- Seed Selection Module -->
+        <section id="seed" class="container mx-auto rounded shadow border border-gray-200 p-6 space-y-4 max-w-6xl">
+            <div class="flex items-center space-x-3">
+                <img class="h-[200px] w-[300px] rounded-[10px]" src="assets/seed.jpg" alt="">
+                <h3 class="text-[30px] font-semibold text-green-600">Seed Selection</h3>
+            </div>
+            <form id="seedForm" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <label class="flex flex-col">
+                    Location (district/village)
+                    <input type="text" id="location" placeholder="e.g. Rangpur"
+                        class="border border-gray-300 rounded px-2 py-1">
+                </label>
+                <label class="flex flex-col">
+                    Soil type
+                    <select id="soilType" class="border border-gray-300 rounded px-2 py-1">
+                        <option value="loamy">Loamy</option>
+                        <option value="sandy">Sandy</option>
+                        <option value="clayey">Clayey</option>
+                        <option value="silty">Silty</option>
+                    </select>
+                </label>
+                <label class="flex flex-col">
+                    Season
+                    <select id="season" class="border border-gray-300 rounded px-2 py-1">
+                        <option value="kharif">Kharif (Rainy)</option>
+                        <option value="rabi">Rabi (Dry)</option>
+                        <option value="summer">Summer</option>
+                    </select>
+                </label>
+                <label class="flex flex-col">
+                    Water availability
+                    <select id="water" class="border border-gray-300 rounded px-2 py-1">
+                        <option value="irrigated">Irrigated</option>
+                        <option value="rainfed">Rainfed</option>
+                        <option value="scarce">Scarce</option>
+                    </select>
+                </label>
+                <div class="col-span-full">
+                    <button type="button" id="recommendSeeds"
+                        class="px-4 py-2 bg-green-600 text-white rounded hover:bg-green-700 transition">Recommend</button>
+                </div>
+            </form>
+            <div id="seedResult" class="border border-gray-200 rounded p-4 bg-gray-50">
+                <h4 class="font-semibold">Recommendations</h4>
+                <div id="seedList" class="mt-2 text-gray-600">Choose options and click Recommend.</div>
+            </div>
+        </section>
+
+        <!-- Soil & Weather Module -->
+        <section id="soil" class="container mx-auto bg-white rounded shadow p-6 space-y-4 max-w-6xl bg-blue-50">
+            <div class="flex items-center space-x-3">
+                <img class="h-[200px] w-[300px] rounded-[10px]" src="assets/soil.jpg" alt="">
+                <h3 class="text-[30px] font-semibold text-green-600">Soil Test & Weather Advice</h3>
+            </div>
+            <div class="grid md:grid-cols-2 gap-6">
+                <!-- Soil Advice -->
+                <div class="bg-gray-50 p-4 rounded shadow space-y-3">
+                    <h4 class="font-semibold">Soil Advice</h4>
+                    <form id="soilForm" class="grid gap-2">
+                        <label class="flex flex-col">
+                            pH value
+                            <input id="ph" type="number" min="0" max="14" step="0.1" placeholder="6.5"
+                                class="border border-gray-300 rounded px-2 py-1">
+                        </label>
+                        <label class="flex flex-col">
+                            Soil moisture level
+                            <select id="moisture" class="border border-gray-300 rounded px-2 py-1">
+                                <option value="low">Low</option>
+                                <option value="moderate">Moderate</option>
+                                <option value="high">High</option>
+                            </select>
+                        </label>
+                        <button type="button" id="soilCheck"
+                            class="px-4 py-2 bg-green-600 text-white rounded hover:bg-green-700 transition mt-2">Check
+                            Soil</button>
+                    </form>
+                    <div id="soilAdvice" class="text-gray-600 mt-2">Enter pH and press Check Soil.</div>
+                </div>
+                <!-- Weather Placeholder -->
+                <div class="bg-gray-50 p-4 rounded shadow space-y-2">
+                    <h4 class="font-semibold">Weather (live demo)</h4>
+                    <p class="text-gray-500">This is a placeholder. Integrate a weather API (OpenWeatherMap) to fetch
+                        live data.</p>
+                    <div class="flex items-center space-x-4">
+                        <img src="assets/weather.jpg" alt="" class="w-16 h-16">
+                        <div>
+                            <p><strong>Temperature:</strong> -- °C</p>
+                            <p><strong>Rain chance:</strong> -- %</p>
+                            <p><strong>Advice:</strong> --</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Disease Detection Module -->
+        <section id="disease" class="container mx-auto bg-white rounded shadow p-6 space-y-4 max-w-6xl bg-blue-50">
+            <div class="flex items-center space-x-3">
+                <img class="h-[200px] w-[300px] rounded-[10px]" src="assets/disease.jpg" alt="">
+                <h3 class="text-[30px] font-semibold text-green-600">Crop / Disease Detection</h3>
+            </div>
+            <div class="grid md:grid-cols-2 gap-6">
+                <div class="bg-gray-50 p-4 rounded shadow space-y-2">
+                    <h4 class="font-semibold">Upload a leaf photo</h4>
+                    <p class="text-gray-500 text-sm">Use a clear leaf photo. For advanced use, replace this demo with ML
+                        inference (TensorFlow Lite).</p>
+                    <input type="file" id="leafImage" accept="image/*"
+                        class="border border-gray-300 rounded px-2 py-1 w-full">
+                    <div id="imagePreview" class="mt-2 text-gray-600">No image uploaded</div>
+                    <button id="detectBtn"
+                        class="mt-2 px-4 py-2 bg-green-600 text-white rounded hover:bg-green-700 transition">Check</button>
+                </div>
+                <div class="bg-gray-50 p-4 rounded shadow">
+                    <h4 class="font-semibold">Detected Result</h4>
+                    <div id="detectResult" class="text-gray-600 mt-2">No detection yet.</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Smart Schedule Module -->
+        <section id="schedule" class="container mx-auto bg-white rounded shadow p-6 space-y-4 max-w-6xl bg-blue-50">
+            <div class="flex items-center space-x-3 mb-4">
+                <img class="h-[200px] w-[300px] rounded-[10px]" src="assets/smart.jpg" alt="">
+                <h3 class="text-[30px] font-semibold text-green-600">Smart Schedule Generator</h3>
+            </div>
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
+                <div class="bg-green-50 p-4 rounded shadow space-y-1">
+                    <h5 class="font-semibold">Watering</h5>
+                    <p class="text-gray-600 text-sm">Daily — Morning (adjust based on rainfall)</p>
+                </div>
+                <div class="bg-green-50 p-4 rounded shadow space-y-1">
+                    <h5 class="font-semibold">Fertilizer</h5>
+                    <p class="text-gray-600 text-sm">Apply NPK at sowing + 2nd top dressing week 6</p>
+                </div>
+                <div class="bg-green-50 p-4 rounded shadow space-y-1">
+                    <h5 class="font-semibold">Pesticide</h5>
+                    <p class="text-gray-600 text-sm">Monitor and apply when pests exceed threshold</p>
+                </div>
+                <div class="bg-green-50 p-4 rounded shadow space-y-1">
+                    <h5 class="font-semibold">Harvest Reminder</h5>
+                    <p class="text-gray-600 text-sm">Estimated harvest after crop-specific growth period</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Calculator Module -->
+        <section id="calculator" class="container mx-auto bg-white rounded shadow p-6 space-y-4 max-w-6xl bg-blue-50">
+            <div class="flex items-center space-x-3">
+                <h3 class="text-[28px] font-semibold ml-[400px] text-green-600">Cost & Profit Calculator</h3>
+            </div>
+            <form id="calcForm" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <label class="flex flex-col">Seed cost (tk)<input type="number" id="seedCost" min="0" value="0"
+                        class="border border-gray-300 rounded px-2 py-1"></label>
+                <label class="flex flex-col">Fertilizer (tk)<input type="number" id="fertCost" min="0" value="0"
+                        class="border border-gray-300 rounded px-2 py-1"></label>
+                <label class="flex flex-col">Pesticide (tk)<input type="number" id="pestCost" min="0" value="0"
+                        class="border border-gray-300 rounded px-2 py-1"></label>
+                <label class="flex flex-col">Labor cost (tk)<input type="number" id="laborCost" min="0" value="0"
+                        class="border border-gray-300 rounded px-2 py-1"></label>
+                <label class="flex flex-col">Expected yield (kg)<input type="number" id="yieldKg" min="0" value="100"
+                        class="border border-gray-300 rounded px-2 py-1"></label>
+                <label class="flex flex-col">Expected price per kg (tk)<input type="number" id="priceKg" min="0"
+                        value="1" class="border border-gray-300 rounded px-2 py-1"></label>
+                <div class="col-span-full">
+                    <button id="calcBtn" type="button"
+                        class="px-4 py-2 bg-green-600 text-white rounded hover:bg-green-700 transition">Calculate</button>
+                </div>
+            </form>
+            <div id="calcResult" class="border border-gray-200 rounded p-4 bg-gray-50 space-y-1">
+                <p id="totalCost">Total cost: --</p>
+                <p id="expectedRevenue">Expected revenue: --</p>
+                <p id="netProfit">Net profit: --</p>
+            </div>
+        </section>
+
+        <!-- Marketplace Module -->
+        <section id="market" class="container mx-auto bg-white rounded shadow p-6 space-y-4 max-w-6xl bg-blue-50">
+            <div class="flex items-center space-x-3">
+
+                <h3 class="text-[28px] font-semibold ml-[400px] text-green-600">Marketplace</h3>
+            </div>
+            <div class="grid md:grid-cols-2 gap-6">
+
+
+
+
+
+                <!-- Post a crop -->
+                <div class="bg-gray-50 p-4 rounded shadow space-y-2">
+                    <h4 class="font-semibold">Post a crop</h4>
+                    <form id="postForm" class="grid gap-2">
+                        <label class="flex flex-col">Crop name<input id="postName" type="text" placeholder="Tomato"
+                                class="border border-gray-300 rounded px-2 py-1"></label>
+                        <label class="flex flex-col">Quantity (kg)<input id="postQty" type="number" min="0" value="100"
+                                class="border border-gray-300 rounded px-2 py-1"></label>
+                        <label class="flex flex-col">Price per kg (tk)<input id="postPrice" type="number" min="0"
+                                value="0.5" class="border border-gray-300 rounded px-2 py-1"></label>
+                        <label class="flex flex-col">Image (optional)<input type="file" id="postImage" accept="image/*"
+                                class="border border-gray-300 rounded px-2 py-1"></label>
+                        <button id="postBtn" type="button"
+                            class="px-4 py-2 bg-green-600 text-white rounded hover:bg-green-700 transition">Post</button>
+                    </form>
+                </div>
+                <!-- Available crops -->
+                <div class="bg-gray-50 p-4 rounded shadow space-y-2">
+                    <h4 class="font-semibold">Available crops</h4>
+                    <div id="marketList" class="space-y-2">
+                        <div class="flex items-center space-x-3 border border-gray-200 p-2 rounded">
+                            <img src="assets/available.jpg" alt="" class="w-16 h-16">
+                            <div>
+                                <strong>Demo: Rice</strong>
+                                <p class="text-gray-600">Qty: 500 kg • ৳৩০/kg</p>
+                                <a class="px-2 py-1 border border-gray-400 text-gray-700 rounded hover:bg-gray-100 text-sm"
+                                    href="#">Contact</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-gray-200 py-8 mt-16">
+        <div class="container mx-auto grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div class="ml-[22px]">
+                <h4 class="font-semibold text-lg ">Farm Xpert</h4>
+                <p class="text-gray-400">Helping farmers make better decisions — seeds, soil, weather, disease,
+                    scheduling and selling.</p>
+            </div>
+            <div>
+                <h5 class="font-semibold">Quick Links</h5>
+                <ul class="space-y-1">
+                    <li><a href="#seed" class="hover:text-white">Seed Selector</a></li>
+                    <li><a href="#soil" class="hover:text-white">Soil & Weather</a></li>
+                    <li><a href="#disease" class="hover:text-white">Disease Detect</a></li>
+                    <li><a href="#market" class="hover:text-white">Marketplace</a></li>
+                </ul>
+            </div>
+            <div>
+                <h5 class="font-semibold">Contact</h5>
+                <p class="text-gray-400">Email: hossain23105101240@gmail.com</p>
+                <p class="text-gray-400">Phone: +8801883914087</p>
+            </div>
+        </div>
+        <div class="text-center mt-6 text-gray-500">
+            © <span id="year"></span> Farm Xpert — Built for demos & course projects.
+        </div>
+    </footer>
+
+    <script>
+        // Auto-update year in footer
+        document.getElementById('year').textContent = new Date().getFullYear();
+    </script>
+    <script src="script.js"></script>
+</body>
+
+</html>
